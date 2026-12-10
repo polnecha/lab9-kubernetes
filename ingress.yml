@@ -1,0 +1,17 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: ingress-flask-app
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: devops-flask-app.com
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: service-devops
+                port:
+                  number: 8000
